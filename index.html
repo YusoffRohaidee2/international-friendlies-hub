@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>International Friendlies Hub | Sports Hub Official</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Oswald for Sports Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B1120',
+                            card: '#151E32',
+                            accent: '#10B981', // Pitch Emerald
+                            secondary: '#3B82F6', // Broadcast Blue
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for sleek sports broadcast feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans antialiased min-h-screen flex flex-col selection:bg-brand-accent selection:text-white">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-brand-dark/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo & Title -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                        <i class="fa-solid fa-futbol text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display text-lg sm:text-xl font-bold tracking-wider uppercase text-white">
+                                International Friendlies Hub
+                            </span>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                Official
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 font-medium">by <span class="text-slate-200 font-semibold">Sports Hub Official</span></p>
+                    </div>
+                </div>
+
+                <!-- Right Controls: Live Clock & Notification Bell -->
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <div class="hidden md:flex flex-col items-end text-xs">
+                        <span class="text-slate-400">Matchday Center</span>
+                        <span id="live-date" class="font-semibold text-slate-200">Monday, Dec 14, 2026</span>
+                    </div>
+                    <button onclick="openNotifyModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition border border-slate-700">
+                        <i class="fa-regular fa-bell text-emerald-400"></i>
+                        <span class="hidden sm:inline">Match Alerts</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+        <!-- HERO / LIVE MATCH STATUS NOTICE BANNER -->
+        <section aria-label="Live Match Status Notice" class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-brand-card to-slate-900 border border-slate-700/80 shadow-2xl p-6 sm:p-8">
+            <!-- Subtle decorative pitch circles -->
+            <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full border border-emerald-500/10 pointer-events-none"></div>
+            <div class="absolute -right-8 -top-8 w-48 h-48 rounded-full border border-emerald-500/10 pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="flex items-start gap-4 sm:gap-5">
+                    <!-- Status Icon Badge -->
+                    <div class="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shadow-inner">
+                        <i class="fa-solid fa-satellite-dish text-xl sm:text-2xl"></i>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-slate-800/90 border border-slate-700 text-xs font-semibold text-slate-300">
+                            <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                            LIVE MATCHDAY STATUS
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                            There are no live friendlies today.
+                        </h1>
+                        <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+                            Check the schedule below for upcoming international fixtures, kickoff times, venue details, and recent match results across all global confederations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Quick Action Button -->
+                <div class="w-full lg:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <a href="#schedule-section" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition shadow-lg shadow-emerald-600/20">
+                        <i class="fa-regular fa-calendar-days"></i>
+                        <span>View Upcoming Fixtures</span>
+                    </a>
+                    <button onclick="switchTab('results')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition border border-slate-700">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>Recent Results</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEXT FEATURED FIXTURE COUNTDOWN STRIP -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="md:col-span-2 rounded-2xl bg-brand-card border border-slate-800 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Next Featured Friendly</span>
+                    <div class="flex items-center gap-3 text-lg sm:text-xl font-bold text-white">
+                        <span>🇲🇾 Malaysia</span>
+                        <span class="text-slate-500 text-sm font-normal">vs</span>
+                        <span>🇯🇵 Japan</span>
+                    </div>
+                    <p class="text-xs text-slate-400"><i class="fa-solid fa-location-dot mr-1 text-slate-500"></i> Bukit Jalil National Stadium • Fri, Dec 18 • 21:00 (GMT+8)</p>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-900/80 px-4 py-2.5 rounded-xl border border-slate-800 self-stretch sm:self-center justify-center">
+                    <div class="text-center px-2">
+                        <span id="cd-days" class="block font-display text-xl font-bold text-white">03</span>
+                        <span class="text-[10px] uppercase text-slate-400">Days</span>
+                    </div>
+                    <span class="text-slate-600 font-bold">:</span>
+                    <div class="text-center px-2">
+                        <span id="cd-hours" class="block font-display text-xl font-bold text-white">18</span>
+                        <span class="text-[10px] uppercase text-slate-400">Hrs</span>
+                    </div>
+                    <span class="text-slate-600 font-bold">:</span>
+                    <div class="text-center px-2">
+                        <span id="cd-mins" class="block font-display text-xl font-bold text-emerald-400">45</span>
+                        <span class="text-[10px] uppercase text-slate-400">Min</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FIFA Window Info Card -->
+            <div class="rounded-2xl bg-brand-card border border-slate-800 p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-400">FIFA Window Info</span>
+                    <i class="fa-solid fa-globe text-slate-600"></i>
+                </div>
+                <div class="my-2">
+                    <p class="text-sm font-semibold text-white">December International Break</p>
+                    <p class="text-xs text-slate-400 mt-1">Tier-1 International A Matches counting towards official FIFA World Rankings.</p>
+                </div>
+                <div class="text-xs text-emerald-400 font-medium flex items-center gap-1">
+                    <i class="fa-solid fa-circle-check"></i> Verified Schedule by Sports Hub
+                </div>
+            </div>
+        </section>
+
+        <!-- SCHEDULE & RESULTS HUB -->
+        <section id="schedule-section" class="space-y-6">
+            <!-- Section Header & Tabs -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white">Match Center</h2>
+                    <p class="text-xs sm:text-sm text-slate-400">Browse scheduled international friendlies and completed scores</p>
+                </div>
+
+                <!-- View Switcher Tabs -->
+                <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800 self-start sm:self-auto">
+                    <button id="tab-upcoming" onclick="switchTab('upcoming')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-600 text-white shadow">
+                        Upcoming Schedule
+                    </button>
+                    <button id="tab-results" onclick="switchTab('results')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-white">
+                        Recent Results
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filters Bar -->
+            <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                <!-- Confederation Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 no-scrollbar" id="region-filters">
+                    <button onclick="filterRegion('ALL')" data-region="ALL" class="region-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white border border-emerald-500/50 whitespace-nowrap transition">
+                        All Regions
+                    </button>
+                    <button onclick="filterRegion('AFC')" data-region="AFC" class="region-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-card text-slate-400 hover:text-white border border-slate-800 whitespace-nowrap transition">
+                        AFC (Asia)
+                    </button>
+                    <button onclick="filterRegion('UEFA')" data-region="UEFA" class="region-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-card text-slate-400 hover:text-white border border-slate-800 whitespace-nowrap transition">
+                        UEFA (Europe)
+                    </button>
+                    <button onclick="filterRegion('CONMEBOL')" data-region="CONMEBOL" class="region-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-card text-slate-400 hover:text-white border border-slate-800 whitespace-nowrap transition">
+                        CONMEBOL
+                    </button>
+                    <button onclick="filterRegion('CAF')" data-region="CAF" class="region-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-card text-slate-400 hover:text-white border border-slate-800 whitespace-nowrap transition">
+                        CAF (Africa)
+                    </button>
+                </div>
+
+                <!-- Search Nation Input -->
+                <div class="relative w-full md:w-64">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                    <input type="text" id="search-input" onkeyup="handleSearch()" placeholder="Search country (e.g. Malaysia)..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-brand-card border border-slate-800 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                </div>
+            </div>
+
+            <!-- Matches List Container -->
+            <div id="matches-container" class="space-y-4">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/50 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                        <i class="fa-solid fa-futbol text-sm"></i>
+                    </div>
+                    <span class="font-display font-bold tracking-wide text-slate-200 uppercase">
+                        International Friendlies Hub
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 text-center sm:text-right">
+                    &copy; 2026 <strong class="text-slate-300">Sports Hub Official</strong>. All match times displayed in local device time (GMT+8).
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Match Reminder / Notification Modal -->
+    <div id="notify-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-brand-card border border-slate-700 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 transform transition-all">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Matchday Alerts</h3>
+                </div>
+                <button onclick="closeNotifyModal()" class="text-slate-400 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <p class="text-sm text-slate-300 leading-relaxed" id="modal-desc">
+                Since there are no live friendlies today, subscribe to get instant alerts when the next international friendly kicks off!
+            </p>
+            <form onsubmit="submitAlert(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Select Favorite National Team</label>
+                    <select id="team-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+                        <option value="All Nations">All International Friendlies</option>
+                        <option value="Malaysia">🇲🇾 Malaysia (Harimau Malaya)</option>
+                        <option value="Japan">🇯🇵 Japan (Samurai Blue)</option>
+                        <option value="Argentina">🇦🇷 Argentina</option>
+                        <option value="England">🏴󠁧󠁢󠁥󠁮󠁧󠁿 England</option>
+                        <option value="Brazil">🇧🇷 Brazil</option>
+                        <option value="South Korea">🇰🇷 South Korea</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Email Address</label>
+                    <input type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeNotifyModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800 transition">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition shadow-lg shadow-emerald-600/20">
+                        Enable Alerts
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Feedback -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-emerald-600 text-white text-sm font-medium shadow-xl">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-message">Reminder set successfully!</span>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Mock Dataset for Upcoming Fixtures & Recent Results
+        const matchesData = [
+            // UPCOMING FIXTURES (Note: None on Dec 14, reinforcing the "no live friendlies today" notice)
+            {
+                id: 1,
+                type: 'upcoming',
+                date: 'Friday, Dec 18, 2026',
+                time: '21:00',
+                region: 'AFC',
+                home: { name: 'Malaysia', flag: '🇲🇾', rank: '#132' },
+                away: { name: 'Japan', flag: '🇯🇵', rank: '#15' },
+                venue: 'Bukit Jalil National Stadium, Kuala Lumpur',
+                broadcaster: 'Sports Hub TV 1'
+            },
+            {
+                id: 2,
+                type: 'upcoming',
+                date: 'Friday, Dec 18, 2026',
+                time: '19:30',
+                region: 'AFC',
+                home: { name: 'South Korea', flag: '🇰🇷', rank: '#22' },
+                away: { name: 'Saudi Arabia', flag: '🇸🇦', rank: '#56' },
+                venue: 'Seoul World Cup Stadium, Seoul',
+                broadcaster: 'Sports Hub Plus'
+            },
+            {
+                id: 3,
+                type: 'upcoming',
+                date: 'Saturday, Dec 19, 2026',
+                time: '03:45',
+                region: 'UEFA',
+                home: { name: 'England', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', rank: '#4' },
+                away: { name: 'Portugal', flag: '🇵🇹', rank: '#7' },
+                venue: 'Wembley Stadium, London',
+                broadcaster: 'Sports Hub Arena'
+            },
+            {
+                id: 4,
+                type: 'upcoming',
+                date: 'Saturday, Dec 19, 2026',
+                time: '08:00',
+                region: 'CONMEBOL',
+                home: { name: 'Argentina', flag: '🇦🇷', rank: '#1' },
+                away: { name: 'Colombia', flag: '🇨🇴', rank: '#9' },
+                venue: 'Estadio Monumental, Buenos Aires',
+                broadcaster: 'Sports Hub World'
+            },
+            {
+                id: 5,
+                type: 'upcoming',
+                date: 'Sunday, Dec 20, 2026',
+                time: '02:00',
+                region: 'CAF',
+                home: { name: 'Morocco', flag: '🇲🇦', rank: '#13' },
+                away: { name: 'Senegal', flag: '🇸🇳', rank: '#19' },
+                venue: 'Prince Moulay Abdellah Stadium, Rabat',
+                broadcaster: 'Sports Hub 2'
+            },
+            {
+                id: 6,
+                type: 'upcoming',
+                date: 'Sunday, Dec 20, 2026',
+                time: '03:45',
+                region: 'UEFA',
+                home: { name: 'Spain', flag: '🇪🇸', rank: '#3' },
+                away: { name: 'Netherlands', flag: '🇳🇱', rank: '#8' },
+                venue: 'Santiago Bernabéu, Madrid',
+                broadcaster: 'Sports Hub TV 1'
+            },
+
+            // RECENT RESULTS
+            {
+                id: 101,
+                type: 'results',
+                date: 'Friday, Dec 11, 2026',
+                time: 'FT',
+                region: 'AFC',
+                home: { name: 'Malaysia', flag: '🇲🇾', score: 2 },
+                away: { name: 'India', flag: '🇮🇳', score: 1 },
+                venue: 'Bukit Jalil National Stadium, Kuala Lumpur',
+                scorers: 'Arif Aiman 24\', Dion Cools 68\' | Chhangte 51\''
+            },
+            {
+                id: 102,
+                type: 'results',
+                date: 'Friday, Dec 11, 2026',
+                time: 'FT',
+                region: 'UEFA',
+                home: { name: 'France', flag: '🇫🇷', score: 3 },
+                away: { name: 'Italy', flag: '🇮🇹', score: 1 },
+                venue: 'Stade de France, Paris',
+                scorers: 'Mbappé 12\', 79\', Barcola 44\' | Retegui 30\''
+            },
+            {
+                id: 103,
+                type: 'results',
+                date: 'Thursday, Dec 10, 2026',
+                time: 'FT',
+                region: 'CONMEBOL',
+                home: { name: 'Brazil', flag: '🇧🇷', score: 2 },
+                away: { name: 'Uruguay', flag: '🇺🇾', score: 2 },
+                venue: 'Maracanã, Rio de Janeiro',
+                scorers: 'Vinícius Jr 18\', Raphinha 62\' | Núñez 35\', Valverde 88\''
+            },
+            {
+                id: 104,
+                type: 'results',
+                date: 'Wednesday, Dec 09, 2026',
+                time: 'FT',
+                region: 'CAF',
+                home: { name: 'Egypt', flag: '🇪🇬', score: 1 },
+                away: { name: 'Nigeria', flag: '🇳🇬', score: 0 },
+                venue: 'Cairo International Stadium, Cairo',
+                scorers: 'Mohamed Salah 57\''
+            }
+        ];
+
+        // State Management
+        let currentTab = 'upcoming';
+        let currentRegion = 'ALL';
+        let searchQuery = '';
+        let remindedMatches = new Set();
+
+        // Render Matches
+        function renderMatches() {
+            const container = document.getElementById('matches-container');
+            
+            // Filter data
+            const filtered = matchesData.filter(m => {
+                const matchTab = m.type === currentTab;
+                const matchRegion = currentRegion === 'ALL' || m.region === currentRegion;
+                const q = searchQuery.toLowerCase().trim();
+                const matchSearch = !q || 
+                    m.home.name.toLowerCase().includes(q) || 
+                    m.away.name.toLowerCase().includes(q) ||
+                    m.venue.toLowerCase().includes(q);
+                return matchTab && matchRegion && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="rounded-2xl bg-brand-card border border-slate-800 p-10 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-full bg-slate-800 text-slate-400 flex items-center justify-center mx-auto">
+                            <i class="fa-regular fa-calendar-xmark text-xl"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-white">No fixtures found</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto">No international friendly matches match your current filter or search criteria. Try resetting your filters.</p>
+                        <button onclick="resetFilters()" class="mt-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
+                            Reset Filters
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Group by Date
+            const grouped = filtered.reduce((acc, match) => {
+                if (!acc[match.date]) acc[match.date] = [];
+                acc[match.date].push(match);
+                return acc;
+            }, {});
+
+            let html = '';
+            for (const [date, matches] of Object.entries(grouped)) {
+                html += `
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-2 pt-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                            <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-300">${date}</h3>
+                        </div>
+                        <div class="grid grid-cols-1 gap-3">
+                            ${matches.map(match => createMatchCard(match)).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Build Single Match Card HTML
+        function createMatchCard(match) {
+            const isReminded = remindedMatches.has(match.id);
+            
+            if (match.type === 'upcoming') {
+                return `
+                    <div class="group rounded-2xl bg-brand-card hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 p-4 sm:p-5 transition-all">
+                        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                            
+                            <!-- Meta Badge (Region & Kickoff) -->
+                            <div class="flex items-center justify-between lg:justify-start gap-3 lg:w-48">
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-[11px] font-bold text-emerald-400">
+                                    ${match.region}
+                                </span>
+                                <div class="flex items-center gap-1.5 text-sm font-bold text-white">
+                                    <i class="fa-regular fa-clock text-slate-400 text-xs"></i>
+                                    <span>${match.time}</span>
+                                    <span class="text-[10px] font-normal text-slate-500">GMT+8</span>
+                                </div>
+                            </div>
+
+                            <!-- Teams Matchup -->
+                            <div class="flex-grow grid grid-cols-11 items-center gap-2 py-2 lg:py-0 border-y lg:border-y-0 border-slate-800/80">
+                                <!-- Home Team -->
+                                <div class="col-span-5 flex items-center justify-end gap-2.5 text-right">
+                                    <div>
+                                        <span class="block text-sm sm:text-base font-bold text-white">${match.home.name}</span>
+                                        <span class="block text-[10px] text-slate-500">FIFA ${match.home.rank}</span>
+                                    </div>
+                                    <span class="text-2xl sm:text-3xl" role="img" aria-label="${match.home.name}">${match.home.flag}</span>
+                                </div>
+
+                                <!-- VS Badge -->
+                                <div class="col-span-1 flex justify-center">
+                                    <span class="px-2 py-1 rounded-lg bg-slate-900 text-xs font-display font-bold text-slate-400 border border-slate-800">
+                                        VS
+                                    </span>
+                                </div>
+
+                                <!-- Away Team -->
+                                <div class="col-span-5 flex items-center justify-start gap-2.5 text-left">
+                                    <span class="text-2xl sm:text-3xl" role="img" aria-label="${match.away.name}">${match.away.flag}</span>
+                                    <div>
+                                        <span class="block text-sm sm:text-base font-bold text-white">${match.away.name}</span>
+                                        <span class="block text-[10px] text-slate-500">FIFA ${match.away.rank}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Venue & Action -->
+                            <div class="flex items-center justify-between lg:justify-end gap-4 lg:w-72">
+                                <div class="text-left lg:text-right truncate">
+                                    <p class="text-xs text-slate-300 truncate"><i class="fa-solid fa-location-dot text-slate-500 mr-1"></i>${match.venue}</p>
+                                    <p class="text-[11px] text-blue-400 font-medium mt-0.5"><i class="fa-solid fa-tv mr-1"></i>${match.broadcaster}</p>
+                                </div>
+                                <button onclick="toggleReminder(${match.id}, '${match.home.name} vs ${match.away.name}')" 
+                                    class="flex-shrink-0 px-3 py-2 rounded-xl text-xs font-semibold transition border ${isReminded ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' : 'bg-slate-900 hover:bg-slate-700 text-slate-300 border-slate-700'}">
+                                    <i class="fa-${isReminded ? 'solid' : 'regular'} fa-bell mr-1"></i>
+                                    ${isReminded ? 'Saved' : 'Remind'}
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Result Card
+                return `
+                    <div class="rounded-2xl bg-brand-card border border-slate-800 p-4 sm:p-5">
+                        <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+                            
+                            <!-- Meta Badge -->
+                            <div class="flex items-center justify-between lg:justify-start gap-3 lg:w-48">
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700/80 text-[11px] font-bold text-slate-400">
+                                    ${match.region}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded bg-slate-800 text-xs font-bold text-slate-300">
+                                    FULL TIME
+                                </span>
+                            </div>
+
+                            <!-- Teams & Scoreboard -->
+                            <div class="flex-grow grid grid-cols-11 items-center gap-2 py-2 lg:py-0 border-y lg:border-y-0 border-slate-800/80">
+                                <!-- Home Team -->
+                                <div class="col-span-4 flex items-center justify-end gap-2.5 text-right">
+                                    <span class="text-sm sm:text-base font-bold ${match.home.score > match.away.score ? 'text-white' : 'text-slate-400'}">${match.home.name}</span>
+                                    <span class="text-2xl sm:text-3xl">${match.home.flag}</span>
+                                </div>
+
+                                <!-- Score Box -->
+                                <div class="col-span-3 flex justify-center">
+                                    <div class="px-3.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 font-display text-lg sm:text-xl font-bold text-white tracking-wider">
+                                        ${match.home.score} <span class="text-slate-600 mx-1">-</span> ${match.away.score}
+                                    </div>
+                                </div>
+
+                                <!-- Away Team -->
+                                <div class="col-span-4 flex items-center justify-start gap-2.5 text-left">
+                                    <span class="text-2xl sm:text-3xl">${match.away.flag}</span>
+                                    <span class="text-sm sm:text-base font-bold ${match.away.score > match.home.score ? 'text-white' : 'text-slate-400'}">${match.away.name}</span>
+                                </div>
+                            </div>
+
+                            <!-- Scorers & Venue -->
+                            <div class="lg:w-72 text-left lg:text-right">
+                                <p class="text-xs text-emerald-400 font-medium truncate"><i class="fa-solid fa-futbol mr-1 text-[10px]"></i>${match.scorers}</p>
+                                <p class="text-[11px] text-slate-500 truncate mt-0.5">${match.venue}</p>
+                            </div>
+
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Tab Switching
+        function switchTab(tab) {
+            currentTab = tab;
+            const upBtn = document.getElementById('tab-upcoming');
+            const resBtn = document.getElementById('tab-results');
+
+            if (tab === 'upcoming') {
+                upBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-600 text-white shadow';
+                resBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-white';
+            } else {
+                resBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-emerald-600 text-white shadow';
+                upBtn.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-400 hover:text-white';
+            }
+            renderMatches();
+        }
+
+        // Region Filtering
+        function filterRegion(region) {
+            currentRegion = region;
+            document.querySelectorAll('.region-btn').forEach(btn => {
+                if (btn.dataset.region === region) {
+                    btn.className = 'region-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white border border-emerald-500/50 whitespace-nowrap transition';
+                } else {
+                    btn.className = 'region-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-brand-card text-slate-400 hover:text-white border border-slate-800 whitespace-nowrap transition';
+                }
+            });
+            renderMatches();
+        }
+
+        // Search Handler
+        function handleSearch() {
+            searchQuery = document.getElementById('search-input').value;
+            renderMatches();
+        }
+
+        // Reset Filters
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            filterRegion('ALL');
+        }
+
+        // Toggle Single Match Reminder
+        function toggleReminder(id, title) {
+            if (remindedMatches.has(id)) {
+                remindedMatches.delete(id);
+                showToast(`Removed reminder for ${title}`);
+            } else {
+                remindedMatches.add(id);
+                showToast(`Reminder set for ${title}`);
+            }
+            renderMatches();
+        }
+
+        // Modal Functions
+        function openNotifyModal() {
+            const modal = document.getElementById('notify-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNotifyModal() {
+            const modal = document.getElementById('notify-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitAlert(e) {
+            e.preventDefault();
+            const team = document.getElementById('team-select').value;
+            closeNotifyModal();
+            showToast(`Subscribed to ${team} match alerts!`);
+        }
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMatches();
+        });
+    </script>
+</body>
+</html>
